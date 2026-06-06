@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vtool_llama_v2"
+version = "0.1.0"
+description = "Versión simplificada de vtool_llama — sin sistema de personajes"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+keywords = ["llama", "gguf", "llm", "ai", "conversational", "windows", "cuda"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Operating System :: Microsoft :: Windows",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "llama-cpp-python>=0.2.0,<0.4.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["vtool_llama_v2"]
+
+[tool.setuptools.package-data]
+vtool_llama_v2 = ["*.json"]

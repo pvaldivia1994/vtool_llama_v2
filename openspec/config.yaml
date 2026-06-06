@@ -1,0 +1,69 @@
+# vtool_llama_v2 — SDD OpenSpec Configuration
+# Updated: 2026-06-06
+# Mode: hybrid (openspec + Engram)
+
+project: vtool_llama_v2
+version: 0.1.0
+python: ">=3.11"
+stack:
+  build: setuptools (src-layout)
+  config: JSON (config.json)
+  deps:
+    - llama-cpp-python~=0.2.0,<0.4.0
+
+context: >
+  Simplified llama-cpp-python wrapper for GGUF models. Facade architecture:
+  VToolLlamaV2 (client) orchestrates ModelManager (model loading/inference),
+  Session (chat sessions with memory), ChatMemory (conversation history),
+  ConfigManager (JSON config load/save), and SQLiteChatStore (optional
+  SQLite persistence). No character system, no monkey-patching, no pydantic.
+  src-layout under src/vtool_llama_v2/. SQLite persistence optional per session.
+
+strict_tdd: true
+
+testing:
+  runner:
+    command: pytest
+    framework: pytest 9.x
+    collect: 79 tests (0 failures — all passing)
+  layers:
+    unit:
+      available: true
+      tool: pytest
+    integration:
+      available: true
+      tool: pytest (test_chat_store.py)
+    e2e:
+      available: false
+      tool: —
+  coverage:
+    available: false
+    command: —
+  quality:
+    linter:
+      available: true
+      tool: ruff (installed, not configured)
+    type_checker:
+      available: false
+      tool: —
+    formatter:
+      available: false
+      tool: —
+
+phases:
+  explore:
+    prompt: Explore the codebase to clarify intent before proposing.
+  propose:
+    prompt: Create a change proposal with intent, scope, and approach.
+  spec:
+    prompt: Write delta specs with requirements and scenarios.
+  design:
+    prompt: Create technical design and architecture approach.
+  tasks:
+    prompt: Break change into implementation tasks.
+  apply:
+    prompt: Implement tasks from specs and design.
+  verify:
+    prompt: Execute tests and prove implementation matches specs.
+  archive:
+    prompt: Sync delta specs on completion.
